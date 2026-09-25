@@ -52,6 +52,8 @@ end, { desc = "Format code with Conform" })
 
 map("n", "<leader>b", "<cmd>VimtexCompile<CR>", { desc = "Build latex doc" })
 
+map("n", "<leader>m", "<cmd>RenderMarkdown toggle<CR>", { desc = "Toggle markdown rendering" })
+
 map("n", "<leader>p", function()
 	local buf = vim.api.nvim_get_current_buf()
 	if vim.b[buf].hard_writer_on then

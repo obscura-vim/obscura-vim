@@ -37,7 +37,7 @@ Leader is `Space`.
 
 The complete keymap is in `lua/core/mappings.lua`.
 
-Markdown tables render directly in Neovim with aligned cells and borders using `render-markdown.nvim`. The cursor row reveals the source for editing, and Insert mode shows raw Markdown. Use `:RenderMarkdown toggle` to switch rendering on or off. The `markdown` and `markdown_inline` Treesitter parsers are required (`:TSInstall markdown markdown_inline`).
+Markdown tables render directly in Neovim with aligned cells and borders using `render-markdown.nvim`. The cursor row reveals the source for editing, and Insert mode shows raw Markdown. Use `<Space>m` in Normal mode or `:RenderMarkdown toggle` to switch rendering on or off. The `markdown` and `markdown_inline` Treesitter parsers are required (`:TSInstall markdown markdown_inline`).
 
 ### TeX preview
 
