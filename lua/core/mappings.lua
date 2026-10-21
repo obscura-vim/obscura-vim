@@ -12,8 +12,8 @@ map("n", "<Esc>", "<cmd>noh<CR>", { desc = "Clear highlights" })
 map("n", "<C-BS>", "<ESC>dbi", { desc = "Delete previous word" })
 map("i", "<A-BS>", "<ESC>dbi<DEL>", { desc = "Delete previous word" })
 
-map("n", "<C-h>", "<C-w>h", { desc = "Window left" })
-map("n", "<C-l>", "<C-w>l", { desc = "Window right" })
+map("n", "<C-h>", function() require("core.buffer_tabs").cycle(-1) end, { desc = "Previous buffer tab" })
+map("n", "<C-l>", function() require("core.buffer_tabs").cycle(1) end, { desc = "Next buffer tab" })
 map("n", "<C-j>", "<C-w>j", { desc = "Window down" })
 map("n", "<C-k>", "<C-w>k", { desc = "Window up" })
 
@@ -152,45 +152,9 @@ map("v", "<C-r>", function()
 	end)
 end, { desc = "Rename with rgr" })
 
-local function toggle_file_explorer()
-	local state = vim.t.netrw_tree_state
-
-	if state and type(state.win) == "number" and vim.api.nvim_win_is_valid(state.win) then
-		local win = state.win
-		state.buf = vim.api.nvim_win_get_buf(win)
-		state.vars = vim.fn.getwinvar(win, "")
-		state.view = vim.api.nvim_win_call(win, vim.fn.winsaveview)
-		state.width = vim.api.nvim_win_get_width(win)
-		vim.bo[state.buf].bufhidden = "hide"
-		vim.api.nvim_win_close(win, false)
-		state.win = nil
-		vim.t.netrw_tree_state = state
-		return
-	end
-
-	if state and type(state.buf) == "number" and vim.api.nvim_buf_is_valid(state.buf) then
-		vim.cmd("botright vsplit")
-		local win = vim.api.nvim_get_current_win()
-		vim.api.nvim_win_set_buf(win, state.buf)
-		for name, value in pairs(state.vars) do
-			vim.fn.setwinvar(win, name, value)
-		end
-		vim.api.nvim_win_set_width(win, state.width)
-		vim.wo.winfixwidth = true
-		vim.fn.winrestview(state.view)
-		state.win = win
-		vim.t.netrw_tree_state = state
-		return
-	end
-
-	vim.cmd("Lexplore!")
-	local win = vim.api.nvim_get_current_win()
-	local buf = vim.api.nvim_get_current_buf()
-	vim.bo[buf].bufhidden = "hide"
-	vim.t.netrw_tree_state = { win = win, buf = buf }
-end
-
-map("n", "<C-e>", toggle_file_explorer, { desc = "Toggle file explorer" })
+map("n", "<C-e>", function()
+	require("nvim-tree.api").tree.toggle()
+end, { desc = "Toggle file explorer" })
 
 map("n", ",ff", "<cmd>Telescope find_files<CR>", { desc = "Find files" })
 

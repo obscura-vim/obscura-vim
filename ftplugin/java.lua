@@ -7,6 +7,10 @@ vim.bo.tabstop = 4
 vim.bo.shiftwidth = 4
 vim.bo.expandtab = true
 
+if vim.g.arcadia_lsp_disabled then
+	return
+end
+
 local jdtls_ok, jdtls = pcall(require, "jdtls")
 if not jdtls_ok then
 	vim.notify("JDTLS not found, install with `:LspInstall jdtls`")

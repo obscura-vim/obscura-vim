@@ -1,8 +1,9 @@
 local opt = vim.opt
 local g = vim.g
 
-opt.laststatus = 0
+require("core.buffer_tabs").setup()
 opt.showmode = false
+opt.cmdheight = 0
 
 vim.opt.guicursor = "i:block"
 
@@ -58,9 +59,6 @@ vim.o.showtabline = 0
 vim.o.cursorline = true
 
 g.mapleader = " "
-g.netrw_banner = 0
-g.netrw_liststyle = 3
-g.netrw_winsize = 25
 
 for _, provider in ipairs({ "node", "perl", "python3", "ruby" }) do
 	vim.g["loaded_" .. provider .. "_provider"] = 0

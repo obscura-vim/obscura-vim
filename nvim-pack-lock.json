@@ -65,6 +65,11 @@
       "src": "https://github.com/norcalli/nvim-colorizer.lua",
       "version": "'a065833'"
     },
+    "nvim-tree.lua": {
+      "rev": "9a2e0006d42f292eb3ade7dfdff201a7429a780c",
+      "src": "https://github.com/nvim-tree/nvim-tree.lua",
+      "version": "'9a2e0006d42f292eb3ade7dfdff201a7429a780c'"
+    },
     "nvim-treesitter": {
       "rev": "4916d6592ede8c07973490d9322f187e07dfefac",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",

@@ -57,6 +57,10 @@ require("conform").setup({
 		vue = { "prettier" },
 	},
 })
+if vim.g.arcadia_lsp_disabled then
+	return
+end
+
 vim.api.nvim_create_autocmd("BufReadPost", {
 	pattern = "*",
 	callback = function()

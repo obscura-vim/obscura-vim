@@ -1,6 +1,7 @@
 local map = require("core.mappings")
 
 vim.pack.add({
+	{ src = "https://github.com/nvim-tree/nvim-tree.lua", version = "9a2e0006d42f292eb3ade7dfdff201a7429a780c" },
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "4916d659" },
 	{ src = "https://github.com/iamcco/markdown-preview.nvim", version = "a923f5f" },
 	{ src = "https://github.com/MeanderingProgrammer/render-markdown.nvim", version = "a778444a" },
@@ -23,6 +24,7 @@ vim.pack.add({
 	{ src = "https://github.com/saghen/blink.pairs", version = "aad9046" },
 })
 
+require("plugins.configs.tree")
 require("plugins.configs.treesitter")
 
 require("render-markdown").setup({

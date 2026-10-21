@@ -1,5 +1,9 @@
 local M = {}
 
+if vim.g.arcadia_lsp_disabled then
+	return M
+end
+
 local servers = {
 	"html",
 	"cssls",
@@ -131,6 +135,7 @@ vim.lsp.config("gopls", {
 		vim.o.splitbelow = false
 	end,
 })
+
 vim.lsp.config("pyright", {
 	settings = {
 		python = {

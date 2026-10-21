@@ -1,3 +1,7 @@
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+vim.g.arcadia_lsp_disabled = vim.fs.root(vim.uv.cwd(), { ".arc", ".arcignore", ".arcadia.root" }) ~= nil
+
 require("core")
 require("plugins")
 require("snippets")
