@@ -12,8 +12,8 @@ map("n", "<Esc>", "<cmd>noh<CR>", { desc = "Clear highlights" })
 map("n", "<C-BS>", "<ESC>dbi", { desc = "Delete previous word" })
 map("i", "<A-BS>", "<ESC>dbi<DEL>", { desc = "Delete previous word" })
 
-map("n", "<C-h>", function() require("core.buffer_tabs").cycle(-1) end, { desc = "Previous buffer tab" })
-map("n", "<C-l>", function() require("core.buffer_tabs").cycle(1) end, { desc = "Next buffer tab" })
+map("n", "<C-h>", "<C-w>h", { desc = "Window left" })
+map("n", "<C-l>", "<C-w>l", { desc = "Window right" })
 map("n", "<C-j>", "<C-w>j", { desc = "Window down" })
 map("n", "<C-k>", "<C-w>k", { desc = "Window up" })
 

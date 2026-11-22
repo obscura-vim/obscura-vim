@@ -35,6 +35,7 @@ require("nvim-tree").setup({
 	},
 	on_attach = function(bufnr)
 		api.map.on_attach.default(bufnr)
+		vim.keymap.del("n", "<C-k>", { buffer = bufnr })
 		local function map(key, action, description)
 			vim.keymap.set("n", key, action, { buffer = bufnr, silent = true, nowait = true, desc = description })
 		end
