@@ -1,4 +1,10 @@
 require("conform").setup({
+	default_format_opts = { lsp_format = "fallback" },
+	format_on_save = function(bufnr)
+		if vim.bo[bufnr].buftype == "" then
+			return { timeout_ms = 2000 }
+		end
+	end,
 	formatters = {
 		ruff = {
 			command = "ruff",
@@ -14,7 +20,7 @@ require("conform").setup({
 			command = "clang-format",
 			args = {
 				"--style={BasedOnStyle: LLVM, IndentWidth: 4, AllowShortFunctionsOnASingleLine: None, MaxEmptyLinesToKeep: 1}",
-				"$FILENAME",
+				"--assume-filename", "$FILENAME",
 			},
 			stdin = true,
 		},
@@ -38,6 +44,9 @@ require("conform").setup({
 		typescript = { "prettier" },
 		javascriptreact = { "prettier" },
 		typescriptreact = { "prettier" },
+		jsonc = { "prettier" },
+		graphql = { "prettier" },
+		less = { "prettier" },
 		json = { "prettier" },
 		yaml = { "prettier" },
 		html = { "prettier" },
@@ -56,14 +65,4 @@ require("conform").setup({
 		markdown = { "prettier" },
 		vue = { "prettier" },
 	},
-})
-if vim.g.arcadia_lsp_disabled then
-	return
-end
-
-vim.api.nvim_create_autocmd("BufReadPost", {
-	pattern = "*",
-	callback = function()
-		require("conform").format({ async = true })
-	end,
 })

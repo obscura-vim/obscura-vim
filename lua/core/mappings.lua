@@ -40,14 +40,14 @@ map("n", "<leader>n", function()
 	vim.wo.number = not vim.wo.number
 	M.gitsigns.set_visible(vim.wo.number)
 end, { desc = "Toggle line number and Git signs" })
-map("n", "<leader>rn", "<cmd>set rnu!<CR>", { desc = "Toggle relative number" })
+map("n", "<leader>un", "<cmd>set rnu!<CR>", { desc = "Toggle relative number" })
 
 map("n", "<leader>z", "<cmd>bufdo bd<CR>", { desc = "Dashboard" })
 
 map("n", "<leader>x", "<cmd>bd<CR>", { desc = "Close buffer" })
 
 map("n", "gq", function()
-	require("conform").format({ async = true, lsp_fallback = true })
+	require("conform").format({ async = true })
 end, { desc = "Format code with Conform" })
 
 map("n", "<leader>b", "<cmd>VimtexCompile<CR>", { desc = "Build latex doc" })
@@ -78,16 +78,36 @@ map("n", ".", ".")
 
 map("n", "<C-n>", "<cmd>b#<CR>", { desc = "Go to previous buffer", noremap = true, silent = true })
 
-map("n", "<leader>rp", "<cmd>!python3 %<CR>", { desc = "Fast run python file" })
-map("n", "<leader>rr", "<cmd>RustRun<CR>", { desc = "Fast run rust file" })
-map("n", "<leader>rl", "<cmd>!lua %<CR>", { desc = "Fast run lua file" })
-map("n", "<leader>rg", "<cmd>!go run %<CR>", { desc = "Fast run go file" })
-map(
-	"n",
-	"<leader>rc",
-	"<cmd>!gcc -Wall -Werror -O2 -g -std=gnu17 -fsanitize=undefined,address % -o %:r && ./%:r<CR>",
-	{ desc = "Fast run C file" }
-)
+local runners = {
+	python = { "python3" }, javascript = { "node" }, typescript = { "node" },
+	go = { "go", "run" }, ruby = { "ruby" }, zsh = { "zsh" }, bash = { "bash" },
+	lua = { vim.fn.executable("lua") == 1 and "lua" or "luajit" },
+}
+local compilers = { c = { "cc", "-std=gnu17", "-Wall" }, cpp = { "c++", "-std=c++20" }, rust = { "rustc" } }
+
+map("n", "<leader>r", function()
+	local file, ft = vim.api.nvim_buf_get_name(0), vim.bo.filetype
+	local runner = compilers[ft] or runners[ft]
+	if ft == "sh" then
+		runner = { (vim.b.is_bash or vim.api.nvim_buf_get_lines(0, 0, 1, false)[1]:match("^#!.*bash")) and "bash" or "sh" }
+	end
+	if file == "" or vim.bo.buftype ~= "" or not runner then
+		return vim.notify("No file runner for " .. ft, vim.log.levels.WARN)
+	end
+	if vim.fn.executable(runner[1]) == 0 then
+		return vim.notify("Not installed: " .. runner[1], vim.log.levels.WARN)
+	end
+	vim.cmd.update()
+	local command = table.concat(runner, " ") .. " " .. vim.fn.shellescape(file, 1)
+	local binary
+	if compilers[ft] then
+		binary = vim.fn.tempname()
+		local output = vim.fn.shellescape(binary, 1)
+		command = command .. " -o " .. output .. " && " .. output
+	end
+	vim.cmd("!" .. command)
+	if binary then vim.fn.delete(binary) end
+end, { desc = "Run current file" })
 
 map("t", "<Esc>", vim.api.nvim_replace_termcodes("<C-\\><C-N>", true, true, true), { desc = "Escape terminal mode" })
 

@@ -45,11 +45,6 @@
       "src": "https://github.com/lukas-reineke/indent-blankline.nvim",
       "version": "'d28a3f7'"
     },
-    "koda.nvim": {
-      "rev": "a7da3ced59eadafbda6eb4d7f7e2a6a3d9ecf858",
-      "src": "https://github.com/oskarnurm/koda.nvim",
-      "version": "'a7da3ce'"
-    },
     "markdown-preview.nvim": {
       "rev": "a923f5fc5ba36a3b17e289dc35dc17f66d0548ee",
       "src": "https://github.com/iamcco/markdown-preview.nvim",
@@ -89,6 +84,11 @@
       "rev": "119e8961014c9bfaf1487bf3c2a393d254f337e2",
       "src": "https://github.com/kevinhwang91/promise-async",
       "version": "'119e896'"
+    },
+    "pustota.nvim": {
+      "rev": "5ca9d5bdcbf0311074b202388ee1c962b8853073",
+      "src": "https://github.com/pustota-theme/pustota.nvim",
+      "version": "'5ca9d5b'"
     },
     "render-markdown.nvim": {
       "rev": "a778444a73080301a50c4a6f58c90d7e094dd59e",

@@ -15,7 +15,7 @@ vim.pack.add({
 	{ src = "https://github.com/stevearc/conform.nvim", version = "619363c" },
 	{ src = "https://github.com/kevinhwang91/promise-async", version = "119e896" },
 	{ src = "https://github.com/kevinhwang91/nvim-ufo", version = "ab3eb12" },
-	{ src = "https://github.com/oskarnurm/koda.nvim", version = "a7da3ce" },
+	{ src = "https://github.com/pustota-theme/pustota.nvim", version = "5ca9d5b" },
 	{ src = "https://github.com/norcalli/nvim-colorizer.lua", version = "a065833" },
 	{ src = "https://github.com/folke/flash.nvim", version = "fcea7ff" },
 	{ src = "https://github.com/reedes/vim-pencil", version = "6d70438" },
@@ -93,8 +93,8 @@ require("blink.cmp").setup({
 	},
 	completion = {
 		documentation = { auto_show = true, window = { border = "rounded" } },
-		trigger = { show_on_insert = false, show_on_keyword = false, show_on_trigger_character = false },
-		menu = { auto_show = false, border = "rounded", winblend = 0, scrollbar = false },
+		trigger = { show_on_keyword = true, show_on_trigger_character = true },
+		menu = { auto_show = true, border = "rounded", winblend = 0, scrollbar = false },
 	},
 	appearance = { nerd_font_variant = "mono", use_nvim_cmp_as_default = false },
 	sources = { default = { "lsp", "path", "buffer" } },
@@ -111,11 +111,6 @@ require("plugins.configs.others").ufo()
 vim.g["pencil#wrapMode"] = "hard"
 vim.g["pencil#textwidth"] = 65
 vim.g["pencil#autoformat"] = 1
-
-require("koda").setup({
-	transparent = true,
-	colors = { bg = vim.o.background == "light" and "#faf9f5" or "#000000" },
-})
 
 require("cyrillic").setup({ no_cyrillic_abbrev = false })
 

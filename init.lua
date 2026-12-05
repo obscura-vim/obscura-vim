@@ -6,6 +6,21 @@ require("core")
 require("plugins")
 require("snippets")
 
-if not pcall(vim.cmd.colorscheme, "koda-" .. vim.o.background) then
-	vim.notify("koda is not installed yet; restart Neovim after vim.pack installs packages", vim.log.levels.WARN)
-end
+vim.api.nvim_create_autocmd("ColorScheme", {
+	group = vim.api.nvim_create_augroup("PustotaTransparent", { clear = true }),
+	pattern = "pustota",
+	callback = function()
+		for _, group in ipairs({
+			"Normal", "NormalNC", "NormalFloat", "FloatBorder", "FloatTitle", "SignColumn",
+			"FoldColumn", "EndOfBuffer", "LineNr", "CursorLine", "CursorLineNr", "MsgArea",
+			"WinSeparator", "StatusLine", "StatusLineNC", "TabLineFill", "Pmenu",
+			"NvimTreeNormal", "NvimTreeNormalNC", "NvimTreeEndOfBuffer", "NvimTreeSignColumn",
+		}) do
+			local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+			hl.bg, hl.ctermbg, hl.reverse = nil, nil, nil
+			vim.api.nvim_set_hl(0, group, hl)
+		end
+	end,
+})
+
+vim.cmd.colorscheme("pustota")
