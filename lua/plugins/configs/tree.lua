@@ -28,6 +28,7 @@ require("nvim-tree").setup({
 	git = { enable = not arcadia },
 	diagnostics = { enable = false },
 	filesystem_watchers = { enable = not arcadia },
+	reload_on_bufenter = arcadia,
 	filters = { git_ignored = false, custom = arcadia and { "^junk$", "^build$", "^node_modules$", "^vendor$" } or {} },
 	actions = {
 		change_dir = { enable = false, restrict_above_cwd = arcadia },
@@ -35,11 +36,10 @@ require("nvim-tree").setup({
 	},
 	on_attach = function(bufnr)
 		api.map.on_attach.default(bufnr)
-		vim.keymap.del("n", "<C-k>", { buffer = bufnr })
 		local function map(key, action, description)
 			vim.keymap.set("n", key, action, { buffer = bufnr, silent = true, nowait = true, desc = description })
 		end
-		map("<C-e>", api.tree.toggle, "Toggle file explorer")
+		map("<C-e>", api.tree.close, "Hide file explorer")
 		map("l", api.node.open.edit, "Open file or directory")
 		map("h", api.node.navigate.parent_close, "Close directory")
 		map("R", api.fs.rename, "Rename")

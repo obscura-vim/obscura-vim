@@ -32,6 +32,32 @@ function M.cycle(direction)
 	vim.api.nvim_set_current_buf(direction > 0 and buffers[1] or buffers[#buffers])
 end
 
+function M.close()
+	local current = vim.api.nvim_get_current_buf()
+	if vim.bo[current].buftype ~= "" then
+		return
+	end
+	if vim.bo[current].modified then
+		vim.notify("Save changes before closing the buffer", vim.log.levels.WARN)
+		return
+	end
+	local buffers = file_buffers()
+	local replacement
+	for index, buf in ipairs(buffers) do
+		if buf == current then
+			replacement = buffers[index + 1] or buffers[index - 1]
+			break
+		end
+	end
+	replacement = replacement or vim.api.nvim_create_buf(true, false)
+	for _, win in ipairs(vim.fn.win_findbuf(current)) do
+		vim.api.nvim_win_set_buf(win, replacement)
+	end
+	if vim.api.nvim_buf_is_valid(current) and vim.bo[current].buflisted then
+		vim.cmd.bdelete(current)
+	end
+end
+
 function M.select(bufnr, _, button)
 	if button == "l" and vim.api.nvim_buf_is_valid(bufnr) then
 		vim.api.nvim_set_current_buf(bufnr)

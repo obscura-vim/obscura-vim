@@ -12,10 +12,10 @@ map("n", "<Esc>", "<cmd>noh<CR>", { desc = "Clear highlights" })
 map("n", "<C-BS>", "<ESC>dbi", { desc = "Delete previous word" })
 map("i", "<A-BS>", "<ESC>dbi<DEL>", { desc = "Delete previous word" })
 
-map("n", "<C-h>", "<C-w>h", { desc = "Window left" })
-map("n", "<C-l>", "<C-w>l", { desc = "Window right" })
-map("n", "<C-j>", "<C-w>j", { desc = "Window down" })
-map("n", "<C-k>", "<C-w>k", { desc = "Window up" })
+map("n", "<A-h>", "<C-w>h", { desc = "Window left" })
+map("n", "<A-l>", "<C-w>l", { desc = "Window right" })
+map("n", "<A-j>", "<C-w>j", { desc = "Window down" })
+map("n", "<A-k>", "<C-w>k", { desc = "Window up" })
 
 map("n", "<S-d>", "<C-e>", { desc = "Scroll down" })
 map("n", "<S-u>", "<C-y>", { desc = "Scroll up" })
@@ -44,7 +44,14 @@ map("n", "<leader>un", "<cmd>set rnu!<CR>", { desc = "Toggle relative number" })
 
 map("n", "<leader>z", "<cmd>bufdo bd<CR>", { desc = "Dashboard" })
 
-map("n", "<leader>x", "<cmd>bd<CR>", { desc = "Close buffer" })
+map("n", "<C-h>", function()
+	require("core.buffer_tabs").cycle(-1)
+end, { desc = "Previous file tab" })
+map("n", "<C-l>", function()
+	require("core.buffer_tabs").cycle(1)
+end, { desc = "Next file tab" })
+
+map("n", "<leader>x", require("core.buffer_tabs").close, { desc = "Close buffer" })
 
 map("n", "gq", function()
 	require("conform").format({ async = true })
@@ -173,8 +180,8 @@ map("v", "<C-r>", function()
 end, { desc = "Rename with rgr" })
 
 map("n", "<C-e>", function()
-	require("nvim-tree.api").tree.toggle()
-end, { desc = "Toggle file explorer" })
+	require("nvim-tree.api").tree.open()
+end, { desc = "Focus file explorer" })
 
 map("n", ",ff", "<cmd>Telescope find_files<CR>", { desc = "Find files" })
 

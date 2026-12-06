@@ -19,13 +19,15 @@ for _, marker in ipairs({ ".arc", ".arcignore", ".arcadia.root" }) do
 	local mount = temp .. "/mount-" .. marker
 	vim.fn.mkdir(mount, "p")
 	vim.fn.writefile({}, mount .. "/" .. marker)
-	check(mount .. "/nested/project", true)
+	check(mount .. "/nested/project", marker == ".arcadia.root")
 end
 
 local mount = temp .. "/symlink-mount"
 vim.fn.mkdir(mount .. "/nested", "p")
 vim.fn.mkdir(temp .. "/store", "p")
 assert(vim.uv.fs_symlink(temp .. "/store", mount .. "/.arc"))
+check(mount .. "/nested", false)
+vim.fn.writefile({}, mount .. "/.arcadia.root")
 check(mount .. "/nested", true)
 
 package.preload["blink.cmp"] = function()
