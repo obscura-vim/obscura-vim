@@ -1,10 +1,5 @@
 require("conform").setup({
 	default_format_opts = { lsp_format = "fallback" },
-	format_on_save = function(bufnr)
-		if vim.bo[bufnr].buftype == "" then
-			return { timeout_ms = 2000 }
-		end
-	end,
 	formatters = {
 		ruff = {
 			command = "ruff",

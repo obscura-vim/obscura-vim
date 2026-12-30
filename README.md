@@ -30,7 +30,7 @@ Leader is `Space`.
 - `<Tab>` — switch buffers
 - `<C-e>` — toggle netrw
 - `s` — jump with Flash
-- `gq` — format
+- `gq` — format the current buffer with Conform (normal mode). Saving does not run Conform.
 - `gd`, `K`, `E` — definition, hover, diagnostic
 - `gcc` / `gc`, or `,c` — built-in commenting
 - `<leader>b`, `<leader>v` — build and view TeX documents
